@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: pfe
+  neo4j:
+    uri: bolt://localhost:7687
+    authentication:
+      username: neo4j
+      password: password
+    database: neo4j
+  kafka:
+    bootstrap-servers: localhost:29092
+    consumer:
+      group-id: medicalfile-group
+      auto-offset-reset: latest
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.value.default.type: java.util.Map  # ← Bind directly to Map
+        spring.json.trusted.packages: '*'
+server:
+  port: 8162
